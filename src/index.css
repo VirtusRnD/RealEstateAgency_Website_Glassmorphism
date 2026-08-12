@@ -1,0 +1,122 @@
+@import url("https://fonts.googleapis.com/css2?family=Lato:wght@300;400&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+
+/* 👑 MOBİL KATEGORİ ŞERİDİNDEKİ GRİ SCROLLBAR'I GİZLER */
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@theme {
+  --color-primary: var(--color-primary);
+  --color-surface: var(--color-surface);
+  --color-text: var(--color-text);
+  --color-heading: var(--color-heading);
+  --color-accent: var(--color-accent);
+  --color-hover: var(--color-hover);
+  --color-muted: var(--color-muted);
+
+  --logo-url: var(--logo-url);
+
+  /* Font Ailesi */
+  --font-serif: "Playfair Display", serif;
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+}
+
+.theme-darkclassic {
+  --color-primary: #0F0E0C;
+  --color-surface: #181614;
+  --color-text: #E6DFD5;
+  --color-heading: #cccccc;
+  --color-accent: #eeb015;
+  --color-hover: #eec615;
+  --color-muted: #a29484;
+
+  --logo-url: url('/images/logo_light.png');
+}
+
+.theme-lightclassic {
+  --color-primary: #eae9e8;
+  --color-surface: #e7dedd;
+  --color-text: #1c1b1a;
+  --color-heading: #2e2e2e;
+  --color-accent: #cd4536;
+  --color-hover: #dc9e8e;
+  --color-muted: #645c53;
+
+  --logo-url: url('/images/logo_dark.png');
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Klavye veya fare ile odaklanıldığında mavi halka yerine accent rengini kullanır */
+a:focus,
+a:focus-visible,
+button:focus,
+button:focus-visible {
+  outline: none;
+  border-color: var(--color-accent);
+}
+
+/* 👑 TEK VE DİNAMİK TEMALI SCROLLBAR DÜZENLEMESİ */
+html {
+  scroll-behavior: instant;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* WEBKIT TARAYICILAR (Chrome, Safari, Edge, Opera) */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  /* Arka plan yolunun rengi tema birincil rengine bağlandı */
+  background: var(--color-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  /* Doğrudan temanın Accent rengi verildi */
+  background-color: var(--color-accent);
+  border-radius: 9999px;
+  /* Çubuğun etrafındaki izole boşluk için arka plan renginde border */
+  border: 2px solid var(--color-primary);
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  /* Üzerine gelindiğinde Hover rengine yumuşak geçiş */
+  background-color: var(--color-hover);
+}
+
+/* FIREFOX DESTEĞİ (Firefox tam CSS özelleştirmesi desteklemez, renk sırası: Thumb Track) */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-accent) var(--color-primary);
+}
+
+body {
+  background-color: var(--color-primary);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
